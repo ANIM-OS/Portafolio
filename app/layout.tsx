@@ -5,12 +5,12 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Roger Ito — Systems + Applied AI',
+  title: 'RGS_DEV — Systems + Applied AI',
   description: 'Perfil profesional de Roger Ito: software, sistemas de IA aplicada y contexto.',
   openGraph: {
-    title: 'Roger Ito — Systems + Applied AI',
+    title: 'RGS_DEV — Systems + Applied AI',
     description: 'Software, sistemas de IA aplicada y contexto.',
-    images: [{ url: '/og.png', width: 1672, height: 940, alt: 'Roger Ito — Systems + Applied AI' }],
+    images: [{ url: '/og.png', width: 1672, height: 940, alt: 'RGS_DEV — Systems + Applied AI' }],
   },
 };
 
