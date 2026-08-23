@@ -1,0 +1,39 @@
+# dependencies
+/node_modules/
+/.pnp
+.pnp.*
+
+# Next.js build output
+/.next/
+/out/
+
+# tests and coverage
+/coverage/
+
+# local environment
+.env*
+!.env.example
+
+# generated TypeScript files
+next-env.d.ts
+*.tsbuildinfo
+
+# deployment
+.vercel/
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# editor and operating system
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# sensitive local files
+*.pem
