@@ -1,5 +1,7 @@
 import Image from 'next/image';
 
+const assetPath = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${path}`;
+
 const capabilities = [
   ['LANGUAGES', 'Python · Java · JavaScript'],
   ['PRODUCT BUILDING', 'HTML · CSS · Tailwind CSS · Spring Boot · REST APIs · JSON'],
@@ -36,7 +38,7 @@ export default function Home() {
             <div className="hero-actions"><a className="action primary" href="#capabilities">Ver capacidades <span>↓</span></a><a className="action" href="https://github.com/ANIM-OS" target="_blank" rel="noreferrer">GitHub <span>↗</span></a><a className="action" href="https://www.linkedin.com/in/roger-ito-0a5b19325/" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a></div>
           </div>
           <aside className="identity-media" aria-label="Retrato profesional de Roger Ito">
-            <Image src="/roger-ito-portrait-v1.png" alt="Roger Ito, emprendedor técnico en IA aplicada" width={1122} height={1402} priority sizes="(max-width: 740px) 300px, 25vw" />
+            <Image src={assetPath('/roger-ito-portrait-v1.png')} alt="Roger Ito, emprendedor técnico en IA aplicada" width={1122} height={1402} priority sizes="(max-width: 740px) 300px, 25vw" />
             <div className="media-corner top-left" /><div className="media-corner top-right" /><div className="media-corner bottom-left" /><div className="media-corner bottom-right" />
             <div className="portrait-meta"><p>ROGER ITO</p><span>CEO · AITO SYSTEM S.A.C.</span></div>
           </aside>
@@ -70,8 +72,8 @@ export default function Home() {
           {project.number === '002' && <div className="project-gallery" aria-label="Capturas anonimizadas del sistema educativo">
             <div className="gallery-meta"><span>SYSTEM EVIDENCE</span><span>ANONYMIZED UI CAPTURES</span></div>
             <div className="gallery-grid">
-              <figure><Image src="/projects/education-knowledge-graph-anonymized.png" alt="Grafo de conocimiento independiente para un curso de programación" width={3840} height={1930} sizes="(max-width: 740px) 100vw, 44vw" /><figcaption><span>01</span> Cursos y grafos de conocimiento independientes</figcaption></figure>
-              <figure><Image src="/projects/education-session-anonymized.png" alt="Interfaz de una sesión conversacional del sistema educativo local" width={3840} height={1930} sizes="(max-width: 740px) 100vw, 44vw" /><figcaption><span>02</span> Sesiones, modelos locales y consultas contextualizadas</figcaption></figure>
+              <figure><Image src={assetPath('/projects/education-knowledge-graph-anonymized.png')} alt="Grafo de conocimiento independiente para un curso de programación" width={3840} height={1930} sizes="(max-width: 740px) 100vw, 44vw" /><figcaption><span>01</span> Cursos y grafos de conocimiento independientes</figcaption></figure>
+              <figure><Image src={assetPath('/projects/education-session-anonymized.png')} alt="Interfaz de una sesión conversacional del sistema educativo local" width={3840} height={1930} sizes="(max-width: 740px) 100vw, 44vw" /><figcaption><span>02</span> Sesiones, modelos locales y consultas contextualizadas</figcaption></figure>
             </div>
             <p className="gallery-proof">COURSES · DOCUMENT INGESTION · KNOWLEDGE GRAPH · RETRIEVAL · LOCAL MODELS</p>
           </div>}
@@ -82,11 +84,11 @@ export default function Home() {
         <div className="section-meta"><span>05 / FOUNDATION</span><span>ENGINEERING + BUSINESS CONTEXT</span></div>
         <div className="credential-grid">
           <div>
-            <div className="credential-heading"><div className="credential-marks credential-marks--education"><Image src="/credentials/esan-university.png" alt="Universidad ESAN" width={447} height={447} /></div><p className="eyebrow">EDUCATION</p></div>
+            <div className="credential-heading"><div className="credential-marks credential-marks--education"><Image src={assetPath('/credentials/esan-university.png')} alt="Universidad ESAN" width={447} height={447} /></div><p className="eyebrow">EDUCATION</p></div>
             <h3>Ingeniería de Tecnologías de la Información y Sistemas</h3><p>Universidad ESAN · Ingeniería en un entorno con fuerte vínculo con gestión y negocios.</p>
           </div>
           <div>
-            <div className="credential-heading"><div className="credential-marks"><Image src="/credentials/ccna.png" alt="Cisco CCNA" width={512} height={512} /><Image src="/credentials/fortinet-certified-associate-transparent.png" alt="Fortinet Certified Associate en Cybersecurity" width={590} height={591} /><Image src="/credentials/red-hat-linux-fundamentals.png" alt="Red Hat Academy, Linux Fundamentals" width={482} height={485} /><Image src="/credentials/red-hat-podman-course.png" alt="Red Hat Academy, Introduction to Containers with Podman" width={482} height={485} /></div><p className="eyebrow">COMPLEMENTARY</p></div>
+            <div className="credential-heading"><div className="credential-marks"><Image src={assetPath('/credentials/ccna.png')} alt="Cisco CCNA" width={512} height={512} /><Image src={assetPath('/credentials/fortinet-certified-associate-transparent.png')} alt="Fortinet Certified Associate en Cybersecurity" width={590} height={591} /><Image src={assetPath('/credentials/red-hat-linux-fundamentals.png')} alt="Red Hat Academy, Linux Fundamentals" width={482} height={485} /><Image src={assetPath('/credentials/red-hat-podman-course.png')} alt="Red Hat Academy, Introduction to Containers with Podman" width={482} height={485} /></div><p className="eyebrow">COMPLEMENTARY</p></div>
             <h3>Infraestructura, seguridad y operación</h3><p>CCNA · Fortinet Certified Associate en Cybersecurity · Red Hat Academy: Linux Fundamentals y Containers with Podman · Aprendizaje continuo en escalabilidad.</p>
           </div>
         </div>

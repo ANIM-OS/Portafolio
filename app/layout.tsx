@@ -10,8 +10,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'RGS_DEV — Systems + Applied AI',
     description: 'Software, sistemas de IA aplicada y contexto.',
-    images: [{ url: '/og.png', width: 1672, height: 940, alt: 'RGS_DEV — Systems + Applied AI' }],
+    images: [{ url: 'og.png', width: 1672, height: 940, alt: 'RGS_DEV — Systems + Applied AI' }],
   },
+  icons: [{ rel: 'icon', url: 'favicon.svg' }],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
