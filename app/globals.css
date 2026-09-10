@@ -17,3 +17,22 @@
 body{background-color:var(--canvas);background-image:radial-gradient(ellipse 75% 48% at 74% 12%,rgba(24,50,58,.24),transparent 68%),radial-gradient(ellipse 70% 42% at 18% 72%,rgba(22,38,53,.2),transparent 72%),linear-gradient(145deg,rgba(18,26,35,.3),transparent 52%);background-attachment:fixed;background-repeat:no-repeat}
 
 .brand{display:inline-flex;align-items:baseline;font-size:21px;font-weight:800;line-height:1;letter-spacing:-.07em}.brand .brand-rgs,.brand .brand-dev{color:var(--text)}.brand .brand-dev{font-weight:650;letter-spacing:-.085em}.brand .brand-separator{display:inline-block;width:.62em;color:var(--signal);font-weight:800;letter-spacing:0;text-align:center;transform:translateY(-.02em);transition:transform .2s ease}.brand:hover .brand-separator{transform:translateY(-.02em) scaleX(1.25)}
+
+/* Readability at desktop resolutions */
+.status-bar{font-size:.75rem}
+.system-label,.availability{font-size:.7rem}
+.section-meta,.eyebrow{font-size:.72rem}
+.runtime-line{font-size:.75rem}
+.signal-strip{font-size:.72rem}
+.capability-row dt{font-size:.72rem}
+.project-row div p{font-size:.9375rem}
+.project-number,.project-status{font-size:.7rem}
+.project-row div .project-evidence{font-size:.66rem}
+.project-row div .project-roadmap{font-size:.7rem}
+.gallery-meta,.gallery-proof{font-size:.66rem}
+.gallery-grid figcaption{font-size:.7rem}
+.credential-grid>div>p:last-child{font-size:.9375rem;line-height:1.6}
+.identity-media .portrait-meta p{font-size:.7rem}
+.identity-media .portrait-meta span{font-size:.625rem}
+footer{font-size:.7rem}
+@media(max-width:740px){.signal-strip{font-size:.68rem}.gallery-meta{font-size:.64rem}.gallery-proof{font-size:.64rem;line-height:1.6}.project-row div .project-evidence{font-size:.64rem}}
