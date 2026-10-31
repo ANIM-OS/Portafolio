@@ -12,7 +12,6 @@ export const metadata: Metadata = {
     description: 'Proyectos de Roger Ito: software e IA aplicada para gestión empresarial, educación e interacción conversacional.',
     images: [{ url: 'og.png', width: 1672, height: 940, alt: 'Roger Ito — Software e IA aplicada' }],
   },
-  icons: [{ rel: 'icon', url: 'favicon.svg' }],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
