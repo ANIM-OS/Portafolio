@@ -1,61 +1,199 @@
-'use client';
-
 import Image from 'next/image';
-import { AnimatePresence, motion } from 'motion/react';
-import { useState } from 'react';
+import { assetPath } from './asset-path';
+import { ProjectExplorer } from './project-explorer';
+import { SiteNavigation } from './site-navigation';
 
-const assetPath = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${path}`;
-const capabilities = [['LENGUAJES', 'Python · Java · JavaScript'], ['DESARROLLO WEB Y APIs', 'HTML · CSS · Tailwind CSS · Spring Boot · REST APIs · JSON'], ['DATOS', 'SQL · PostgreSQL · SQL Server · pgvector'], ['INTELIGENCIA ARTIFICIAL', 'RAG · IA local · Context engineering · CUDA · PyTorch · vLLM · Qdrant · MCP'], ['INFRAESTRUCTURA Y PRUEBAS', 'Linux · Git · Podman · Podman Compose · pytest'], ['EN APRENDIZAJE', 'Kubernetes · IaC · DevOps']];
-const focusAreas = ['PYTHON', 'PYTORCH', 'vLLM', 'RAG', 'CONTEXT ENGINEERING', 'MCP', 'POSTGRESQL', 'PGVECTOR', 'QDRANT', 'SPRING BOOT', 'REST APIs', 'PODMAN', 'LINUX', 'DESARROLLO DE PRODUCTOS'];
-const projects = [
-  { number: '001', title: 'ERP comercial con IA', status: 'EN VALIDACIÓN', detail: 'Digitaliza operaciones de venta y compra, emisión de comprobantes y guías de remisión. La empresa y su contador trabajan sobre los mismos registros; el contador puede gestionar varias empresas desde una cuenta. La emisión de boletas y facturas se validó en el entorno de pruebas de SUNAT mediante la revisión de los XML.', evidence: 'SPRING BOOT · POSTGRESQL · VALIDACIÓN DE XML EN SUNAT · AUDITORÍA DE SEGURIDAD INDEPENDIENTE', roadmap: 'Desarrollador en AITO SYSTEM S.A.C. · El ERP continúa en validación.', tone: 'blue' },
-  { number: '002', title: 'IA contextualizada para educación', status: 'PRUEBA DE CAMPO', detail: 'Sistema de consulta de materiales educativos pensado para funcionar con conectividad limitada. Cada curso opera en su propio microservicio. En la indexación, GraphRAG extrae entidades y relaciones de los materiales, detecta comunidades y genera resúmenes; BGE-M3 convierte el contenido en vectores para recuperar fragmentos relevantes. En la consulta, se combinan el grafo y los fragmentos para dar contexto al modelo local de 27B, servido con vLLM.', evidence: 'PRUEBA DE CAMPO · 30 ESTUDIANTES · UNA JORNADA EN 2024 · REGISTRO DE CUENTAS Y CONSULTAS', roadmap: 'Mi aporte: diseño y desarrollo de la interfaz gráfica, creación de los microservicios por curso e integración de la experiencia de consulta con el pipeline GraphRAG y los modelos locales.', tone: 'coral' },
-  { number: '003', title: 'Asistente de voz local offline', status: 'PRODUCTO FUNCIONAL', detail: 'Estudia conversando con tus propios materiales. Asistente de voz multimodelo que responde a tus preguntas a partir del contexto que le proporcionas: funciona sin conexión con modelos locales y también puede conectarse a Gemini, DeepSeek o Claude. Desarrollado en Python, usa faster-whisper large-v3 para transcripción y Kokoro TTS para responder con voz.', evidence: 'PYTHON · OLLAMA · MUSE GLIMMER 30B · FASTER-WHISPER · KOKORO TTS · SILERO VAD', roadmap: 'Incluye detección automática de voz, interrupción de respuestas, reproducción por frases, memoria durante la sesión y registro de turnos.', tone: 'lavender' },
+const githubUrl = 'https://github.com/ANIM-OS';
+const linkedinUrl = 'https://www.linkedin.com/in/roger-ito-0a5b19325/';
+
+const capabilities = [
+  ['Lenguajes aplicados en proyectos', 'Python · SQL'],
+  ['IA aplicada en proyectos', 'Function Calling · RAG · GraphRAG · vLLM'],
+  ['Datos e infraestructura', 'PostgreSQL · pgvector · Qdrant · Linux · Git · Podman'],
+  ['Formación y proyectos académicos web', '.NET Core · Vue.js · Quasar · JavaScript · TypeScript · REST APIs · JWT'],
+  ['Formación en desarrollo móvil', 'Kotlin · Android Studio · Jetpack Compose · Room · SQLite · Firebase · Supabase'],
+  ['Lenguajes en formación académica', 'Java'],
+  ['Intereses y aprendizaje', 'Arquitectura de software · agentes de IA · Context Engineering · MCP · ingeniería de sistemas · DevOps'],
 ];
 
-function Harness() { return <div className="harness-canvas" aria-label="Conceptual agent harness architecture"><div className="harness-head"><span><b /> HARNESS / AGENT SYSTEMS</span><i>RUN 001 · OBSERVABLE</i></div><div className="harness-grid"><div className="harness-column harness-inputs"><article><small>01 / CONTEXT</small><strong>Context Assembly</strong><span>Instructions · RAG · trusted sources</span></article><article><small>02 / STATE</small><strong>State &amp; Memory</strong><span>Session state · embeddings · history</span></article></div><div className="harness-core"><div className="core-ring"><div><b>AGENT LOOP</b><span>model + harness</span></div></div><span className="core-caption">orchestration layer</span></div><div className="harness-column harness-outputs"><article><small>03 / TOOLS</small><strong>Tool Registry</strong><span>MCP · REST APIs · local functions</span></article><article><small>04 / RUNTIME</small><strong>Execution Runtime</strong><span>vLLM · PyTorch · sandbox · outputs</span></article></div></div><div className="harness-footer"><div><small>05 / CONTROL</small><span><b className="amber-dot" /> Human Approval · Least Privilege</span></div><div className="trace-line"><small>06 / OBSERVABILITY</small><span><b className="green-dot" /> Traces · Evals · Grounded Outputs</span></div></div></div>; }
+const timeline = [
+  ['2024', 'IA contextualizada para educación', 'Prueba de campo con 30 estudiantes.'],
+  ['2025', 'AITO SYSTEM S.A.C.', 'La empresa fue proveedora tecnológica de la Universidad Nacional del Altiplano de Puno.'],
+  ['Diciembre de 2025', 'Ponencia sobre IA aplicada', 'Capacitación universitaria virtual.'],
+  ['Junio de 2026', 'Primer puesto en EdHack #RetoHigherED', 'Reconocimiento de equipo con Copiloto SINEACE.'],
+  ['2026', 'Eventia, VoxLocal y ERP Perú', 'Proyectos de desarrollo web, IA local y gestión tributaria.'],
+  ['Diciembre de 2026', 'Universidad ESAN', '7.º ciclo cursado y formación en desarrollo web y móvil.'],
+];
 
-function ProjectVisual({ number }: { number: string }) {
-  if (number === '001') return <div className="system-visual erp-visual"><div className="system-title"><span>ERP / OPERATING LAYER</span><b>TEST ENVIRONMENT</b></div><div className="system-flow"><div className="system-node"><small>INPUT</small><strong>Factura</strong><span>XML / UBL</span></div><i>→</i><div className="system-node cyan-node"><small>VALIDATION</small><strong>SUNAT</strong><span>certificado · firma</span></div><i>→</i><div className="system-node"><small>DATA</small><strong>PostgreSQL</strong><span>empresa · roles</span></div></div><div className="system-footer"><span>auth / roles / inventory</span><b className="status-cyan">● VERIFIED IN TEST</b></div></div>;
-  if (number === '002') return <div className="system-visual rag-visual"><div className="system-title"><span>EDUCATION SYSTEM / COURSE SERVICE</span><b>LOCAL INFERENCE</b></div><div className="uml-diagram"><div className="uml-row"><small>INDEXING PIPELINE</small><div className="uml-node"><b>COURSE SERVICE</b><span>materials · GUI</span></div><i>→</i><div className="uml-node uml-purple"><b>GRAPHRAG</b><span>entities · relations<br />communities · reports</span></div><i>→</i><div className="uml-node uml-blue"><b>BGE-M3</b><span>multilingual<br />content embeddings</span></div><i>→</i><div className="uml-node uml-green"><b>COURSE INDEX</b><span>graph + vectors</span></div></div><div className="uml-divider"><span>query boundary</span></div><div className="uml-row"><small>QUERY PIPELINE</small><div className="uml-node"><b>STUDENT QUERY</b><span>question · course</span></div><i>→</i><div className="uml-node uml-purple"><b>LOCAL SEARCH</b><span>graph + text chunks<br />relevant context</span></div><i>→</i><div className="uml-node uml-blue"><b>vLLM / 27B</b><span>local inference<br />answer generation</span></div><i>→</i><div className="uml-node uml-green"><b>GROUNDED</b><span>course context ✓</span></div></div></div><div className="system-footer"><span>GUI · microservice per course · GraphRAG index</span><b className="status-lime">● FIELD TEST</b></div></div>;
-  return <div className="system-visual assistant-visual"><div className="system-title"><span>LOCAL VOICE AGENT / PIPELINE</span><b>OFFLINE BY DEFAULT</b></div><div className="voice-pipeline"><div><small>INPUT</small><strong>Microphone</strong><span>16 kHz audio</span></div><i>→</i><div><small>DETECT</small><strong>Silero VAD</strong><span>armed / listening</span></div><i>→</i><div><small>TRANSCRIBE</small><strong>Whisper</strong><span>large-v3 · CUDA</span></div><i>→</i><div className="voice-core"><small>REASON</small><strong>Glimmer 30B</strong><span>Ollama · thinking</span></div><i>→</i><div><small>OUTPUT</small><strong>Kokoro TTS</strong><span>ef_dora · 24 kHz</span></div></div><div className="voice-loop" aria-label="Conversation loop"><span className="loop-arrow">↳</span><div><b>CONVERSATION LOOP</b><small>output → armed → next turn</small></div><span className="loop-arrow loop-arrow--return">↰</span></div><div className="voice-status"><span><b className="status-violet">●</b> ARMED</span><span>LISTENING</span><span className="active-state">THINKING</span><span>SPEAKING</span><span>↗ BARGE-IN</span></div><div className="voice-metrics"><span>FIRST RESPONSE <b>2.35s</b></span><span>END-TO-END <b>2.78s</b></span><span>VRAM <b>24.1 / 32GB</b></span></div><div className="system-footer"><span>Python · voice to voice · local memory</span><b className="status-violet">● PROTOTYPE</b></div></div>;
-}
-
-function ProjectGallery() { return <div className="project-gallery"><div className="gallery-proof"><span>CAPTURAS DEL SISTEMA</span><span>DATOS ANONIMIZADOS</span></div><div className="gallery-grid"><figure><Image src={assetPath('/projects/education-knowledge-graph-anonymized.png')} alt="Grafo de conocimiento independiente para un curso de programación" width={3840} height={1930} sizes="(max-width: 740px) 100vw, 44vw" /><figcaption><b>01</b> Cursos y grafos de conocimiento independientes</figcaption></figure><figure><Image src={assetPath('/projects/education-session-anonymized.png')} alt="Interfaz de una sesión conversacional del sistema educativo local" width={3840} height={1930} sizes="(max-width: 740px) 100vw, 44vw" /><figcaption><b>02</b> Sesiones, modelos locales y consultas contextualizadas</figcaption></figure></div><p>CURSOS · CARGA DE DOCUMENTOS · GRAFOS DE CONOCIMIENTO · RECUPERACIÓN DE INFORMACIÓN · MODELOS LOCALES</p></div>; }
-
-function ProjectExplorer() {
-  const [activeProject, setActiveProject] = useState<string | null>(null);
-  return <div className="project-list project-list--motion">{projects.map((project) => {
-    const isOpen = activeProject === project.number;
-    return <motion.article layout transition={{ layout: { type: 'tween', duration: .24, ease: 'easeInOut' } }} className={`project-card ${project.tone}${isOpen ? ' is-open' : ''}`} key={project.number}>
-      <motion.button layout className="project-summary" type="button" onClick={() => setActiveProject(isOpen ? null : project.number)} aria-expanded={isOpen}>
-        <span className="project-index">{project.number}</span><span className="project-summary-title">{project.title}</span><span className="project-status">{project.status}</span>{!isOpen && <span className="project-toggle" aria-hidden="true">+</span>}
-      </motion.button>
-      <AnimatePresence initial={false}>
-        {isOpen && <motion.div className="project-expanded" layout initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ opacity: { duration: .16 }, height: { type: 'tween', duration: .22, ease: 'easeInOut' } }}>
-          <div className="project-copy"><p>{project.detail}</p><span className="project-evidence">{project.evidence}</span>{project.roadmap && <span className="project-roadmap">{project.roadmap}</span>}</div>
-          <div className="project-visual"><ProjectVisual number={project.number} /></div>
-          {project.number === '002' && <ProjectGallery />}
-        </motion.div>}
-      </AnimatePresence>
-    </motion.article>;
-  })}</div>;
+function HarnessArchitecture() {
+  return (
+    <figure className="harness-canvas" id="approach">
+      <figcaption className="harness-head">Cómo creo un agente especializado</figcaption>
+      <div className="harness-grid">
+        <dl className="harness-column harness-inputs">
+          <div><dt>Context Assembly</dt><dd>Instrucciones, consulta y fuentes</dd></div>
+          <div><dt>State &amp; Memory</dt><dd>Estado e historial de sesión</dd></div>
+        </dl>
+        <div className="harness-core">
+          <div className="core-ring">
+            <strong>Agent Loop</strong>
+            <span>Modelo + orquestación</span>
+          </div>
+        </div>
+        <dl className="harness-column harness-outputs">
+          <div><dt>Tool Registry</dt><dd>Herramientas y entradas disponibles</dd></div>
+          <div><dt>Execution Runtime</dt><dd>Ejecución y retorno de resultados</dd></div>
+        </dl>
+      </div>
+      <dl className="harness-footer">
+        <div><dt>Control</dt><dd>Límites y puntos de aprobación</dd></div>
+        <div><dt>Observabilidad</dt><dd>Trazas y revisión de resultados</dd></div>
+      </dl>
+    </figure>
+  );
 }
 
 export default function Home() {
-  return <main><style>{`.signal-strip{overflow:hidden;border-block:1px solid #202124;padding:15px 0;background:#080809}.signal-track{display:flex;width:max-content;animation:signal-stream 32s linear infinite}.signal-content{display:flex;flex:none;padding-right:70px}.signal-strip span{color:#92949e;font:9px monospace;letter-spacing:.08em;margin:0 18px}.signal-strip b{color:#bec2ff;margin-left:18px;font-weight:400}@keyframes signal-stream{to{transform:translateX(-50%)}}.project-roadmap{display:block;margin-top:12px;color:#777a84;font:10px/1.55 monospace}.harness-canvas{width:min(100%,1100px);padding:24px;border:1px solid #202124;border-radius:8px;background:#0b0c0e;text-align:left;box-shadow:0 30px 70px #0008}.harness-head{display:flex;justify-content:space-between;align-items:center;color:#7f8795;font:9px monospace;letter-spacing:.1em}.harness-head b{display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:#50d8e9;box-shadow:0 0 8px #50d8e9}.harness-head i{font-style:normal;color:#555c69}.harness-grid{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px;align-items:center;min-height:260px;margin-top:24px;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px}.harness-grid:before,.harness-grid:after{content:'';position:absolute;z-index:0;left:14%;right:14%;height:1px;background:linear-gradient(90deg,transparent,#5e6bff,transparent);opacity:.65}.harness-grid:before{top:34%}.harness-grid:after{bottom:30%}.harness-column{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}.harness-column article{padding:13px;border:1px solid #252b36;border-radius:5px;background:rgba(16,18,22,.9)}.harness-column article:after{content:'→';position:absolute;color:#5e6bff;font-size:18px}.harness-inputs article:after{right:-27px}.harness-outputs article:after{left:-27px;transform:rotate(180deg)}.harness-column small,.harness-footer small{display:block;color:#7f8795;font:8px monospace;letter-spacing:.12em}.harness-column strong{display:block;margin:9px 0 5px;color:#e5e2e3;font:500 14px Manrope}.harness-column span{color:#7f8795;font-size:9px;line-height:1.45}.harness-core{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center}.core-ring{display:grid;place-items:center;width:145px;height:145px;border:1px solid #7d83ff;border-radius:50%;background:radial-gradient(circle,#5456dc 0,#1b1b4c 28%,#0c0d13 65%);box-shadow:0 0 35px rgba(94,107,255,.35),inset 0 0 30px rgba(190,194,255,.35)}.core-ring:before{content:'';position:absolute;width:190px;height:190px;border:1px solid rgba(94,107,255,.25);border-radius:50%}.core-ring div{text-align:center}.core-ring b{display:block;color:#fff;font:500 16px Manrope;letter-spacing:.08em}.core-ring span{display:block;margin-top:5px;color:#b7bcff;font:9px monospace}.core-caption{margin-top:14px;color:#7f8795;font:9px monospace}.harness-footer{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px;padding-top:16px;border-top:1px solid #202124}.harness-footer span{display:block;margin-top:8px;color:#92949e;font-size:10px}.amber-dot,.green-dot{display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%}.amber-dot{background:#ffb689;box-shadow:0 0 8px #ffb689}.green-dot{background:#a5e873;box-shadow:0 0 8px #a5e873}.project-card{grid-template-columns:1fr}.project-copy,.project-visual{grid-column:1}.project-visual{min-height:300px}.project-gallery{grid-column:1;margin:0 34px 34px}.system-visual{width:100%;min-height:240px;padding:24px;border:1px solid #252b36;border-radius:5px;background:#0f1115;position:relative;z-index:1}.system-title{display:flex;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid #23262d;color:#8c94a2;font:9px monospace;letter-spacing:.08em}.system-title b{color:#697484;font-weight:400}.system-flow,.rag-flow{display:flex;align-items:center;justify-content:center;gap:12px;min-height:135px}.system-flow>i,.rag-flow>i{color:#6873ff;font-style:normal}.system-node,.rag-source,.rag-core,.rag-output{min-width:110px;padding:13px;border:1px solid #2b3442;border-radius:4px;background:#151921}.system-node small,.rag-output span,.rag-source span{display:block;color:#7e8796;font:8px monospace;letter-spacing:.09em}.system-node strong,.rag-core b,.rag-output strong{display:block;margin:9px 0 5px;color:#e5e2e3;font:500 14px Manrope}.system-node span,.rag-core span,.rag-output b{color:#8d96a4;font-size:9px}.cyan-node{border-color:#1b6576;background:#101e24}.rag-visual{background:#101419}.rag-source i{display:block;width:70%;height:5px;margin:8px 0;background:#293849;border-radius:4px}.rag-source i:nth-child(3){width:48%}.rag-core{border-color:#42417d;background:#19172f}.rag-output{border-color:#426b4d;background:#112017}.rag-output b{color:#a5e873;font-weight:400}.system-footer{display:flex;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid #23262d;color:#737d8b;font:9px monospace}.status-cyan{color:#50d8e9;font-weight:400}.status-lime{color:#a5e873;font-weight:400}.status-violet{color:#bec2ff;font-weight:400}.assistant-window{display:grid;grid-template-columns:145px 1fr;min-height:135px;margin:24px 0;border:1px solid #2b3442;border-radius:4px;overflow:hidden}.assistant-sidebar{display:flex;flex-direction:column;gap:10px;padding:14px;border-right:1px solid #252b36;background:#12151b;color:#828c9c;font-size:9px}.assistant-sidebar b{color:#bec2ff;font:8px monospace;letter-spacing:.1em}.assistant-content{padding:20px;color:#8d96a4}.assistant-content small{font:8px monospace;letter-spacing:.1em}.assistant-content strong{display:block;margin:11px 0;color:#e5e2e3;font:500 16px Manrope}.assistant-bars i{display:block;width:90%;height:7px;margin:8px 0;border-radius:4px;background:#252c3a}.assistant-bars i:nth-child(2){width:68%}.assistant-bars i:nth-child(3){width:78%}.assistant-chip{display:inline-block;margin-top:10px;padding:5px 8px;border:1px solid #374a65;border-radius:3px;font:8px monospace}.assistant-chip b{color:#a5e873}.project-gallery p{color:#777f8b;font:9px monospace;letter-spacing:.06em}@media(max-width:740px){.harness-canvas{padding:16px}.harness-head{font-size:8px}.harness-head i{display:none}.harness-grid{grid-template-columns:1fr;gap:42px;min-height:0;padding:16px 0;background-size:32px 32px}.harness-grid:before{left:50%;right:auto;top:16%;bottom:auto;width:1px;height:68%;background:linear-gradient(transparent,#5e6bff,transparent)}.harness-grid:after{display:none}.harness-column{display:grid;grid-template-columns:1fr 1fr;gap:8px}.harness-column article{padding:10px}.harness-column article:after{display:none}.harness-column strong{font-size:12px}.harness-column span{font-size:8px}.harness-core{margin:8px 0}.core-ring{width:116px;height:116px}.core-ring:before{width:150px;height:150px}.harness-footer{grid-template-columns:1fr;gap:10px}.harness-footer .trace-line{padding-top:10px;border-top:1px solid #202124}.project-copy{padding:30px}.system-flow,.rag-flow{gap:5px}.system-node,.rag-source,.rag-core,.rag-output{min-width:0;padding:9px}.system-node strong,.rag-core b,.rag-output strong{font-size:11px}.system-node span,.rag-core span,.rag-output b{font-size:8px}.system-footer{font-size:8px}.assistant-window{grid-template-columns:105px 1fr}.project-gallery{margin:0 20px 20px}}`}</style>
-    <header className="top-nav"><a className="brand" href="#profile" aria-label="RGS DEV, inicio"><Image src={assetPath("/rgs-dev-logo.svg")} alt="RGS_DEV" width={148} height={36} priority /></a><nav aria-label="Navegación principal"><a className="active" href="#work">Proyectos</a><a href="#capabilities">Capacidades</a><a href="#approach">Enfoque</a><a href="#contact">Contacto</a></nav><a className="nav-cta" href="https://www.linkedin.com/in/roger-ito-0a5b19325/" target="_blank" rel="noreferrer">Contacto <span>↗</span></a></header>
-    <section className="hero section" id="profile"><div className="hero-atmosphere" aria-hidden="true" /><div className="hero-kicker"><span>EMPRENDIMIENTO · SOFTWARE · IA APLICADA</span><p>LIMA, PERÚ</p></div><h1>Roger Ito<br /><em>Software e IA aplicada.</em></h1><p className="hero-subtitle">Desarrollo software de gestión e IA aplicada para digitalizar operaciones empresariales. Mis proyectos incluyen un ERP comercial con IA, mi aporte a un sistema educativo con memoria compartida y un asistente de voz local para estudiar conversando con tus propios materiales.</p><div className="hero-actions"><a className="action primary" href="#work">Ver proyectos <span>↓</span></a><a className="action" href="https://github.com/ANIM-OS" target="_blank" rel="noreferrer">GitHub <span>↗</span></a><a className="action" href="https://www.linkedin.com/in/roger-ito-0a5b19325/" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a></div><Harness /><div className="hero-scroll">01 / PERFIL <span>↓</span> LIMA, PERÚ</div></section>
-    <section className="statement section"><p>DEL PROBLEMA A UN SISTEMA FUNCIONAL</p><h2>Software e IA aplicada<br />en operaciones empresariales.</h2></section><section className="signal-strip" aria-label="Áreas de enfoque"><div className="signal-track"><div className="signal-content">{focusAreas.map((area) => <span key={area}>{area}<b>·</b></span>)}</div><div className="signal-content" aria-hidden="true">{focusAreas.map((area) => <span key={area}>{area}<b>·</b></span>)}</div></div></section>
-    <section className="work section" id="work"><div className="section-meta"><span>02 / PROYECTOS</span><span>DESARROLLO Y PRUEBAS</span></div><div className="section-heading"><h2>Proyectos</h2><p>Explora soluciones de gestión, IA y automatización, junto con su alcance y las pruebas realizadas.</p></div><ProjectExplorer /></section>
-    <section className="capabilities section" id="capabilities"><div className="section-meta"><span>03 / CAPACIDADES</span><span>BASE TÉCNICA</span></div><div className="section-heading"><h2>Del problema a un sistema <em>funcional.</em></h2><p>Combino desarrollo de software, IA aplicada e infraestructura para construir y probar herramientas. Estas son las tecnologías que utilizo y las áreas en las que continúo formándome.</p></div><dl className="capability-list">{capabilities.map(([term, description]) => <div className="capability-row" key={term}><dt>{term}</dt><dd>{description}</dd><span>↗</span></div>)}</dl></section>
-    <section className="approach section" id="approach"><div className="section-meta"><span>04 / ENFOQUE</span><span>CÓMO TRABAJO</span></div><div className="approach-grid"><h2>La IA aporta valor cuando responde a las necesidades de quienes la <em>usan.</em></h2><div><p>Parto del problema y del proceso de trabajo. Defino qué información necesita el sistema, cómo interactuarán las personas con él y qué límites debe tener.</p><p>Con esa base, construyo y pruebo prototipos. Busco que cada herramienta sea comprensible, útil en su entorno y clara sobre lo que puede hacer.</p><p className="mono-note">[ problema / datos / desarrollo / pruebas ]</p></div></div></section>
-    <section className="credentials section"><div className="section-meta"><span>05 / FORMACIÓN</span><span>TECNOLOGÍA Y NEGOCIOS</span></div><div className="credential-grid"><div><div className="credential-heading"><div className="credential-marks"><Image src={assetPath('/credentials/esan-university.png')} alt="Universidad ESAN" width={447} height={447} /></div><p>FORMACIÓN UNIVERSITARIA</p></div><h3>Ingeniería de Tecnologías de la Información y Sistemas</h3><p>Estudios en curso en la Universidad ESAN, con una formación que vincula tecnología, gestión y negocios.</p></div><div><div className="credential-heading"><div className="credential-marks"><Image src={assetPath('/credentials/ccna.png')} alt="Cisco CCNA" width={512} height={512} /><Image src={assetPath('/credentials/fortinet-certified-associate-transparent.png')} alt="Fortinet Certified Associate en Cybersecurity" width={590} height={591} /><Image src={assetPath('/credentials/red-hat-linux-fundamentals.png')} alt="Red Hat Academy, Linux Fundamentals" width={482} height={485} /><Image src={assetPath('/credentials/red-hat-podman-course.png')} alt="Red Hat Academy, Introduction to Containers with Podman" width={482} height={485} /></div><p>FORMACIÓN COMPLEMENTARIA</p></div><h3>Infraestructura, seguridad y operación</h3><p>Certificaciones: CCNA y Fortinet Certified Associate en Cybersecurity.<br />Cursos de Red Hat Academy: Linux Fundamentals e Introduction to Containers with Podman.</p></div></div></section>
-    <section className="contact section" id="contact"><div className="contact-orb" aria-hidden="true" /><div className="section-meta"><span>06 / CONTACTO</span><span>CONVERSEMOS</span></div><div className="contact-inner"><h2>¿Tienes un proyecto de<br /><em>software o IA en mente?</em></h2><p>Me interesa colaborar con personas, empresas e instituciones que busquen desarrollar y probar soluciones para necesidades concretas.</p><div className="hero-actions"><a className="action primary" href="https://www.linkedin.com/in/roger-ito-0a5b19325/" target="_blank" rel="noreferrer">Hablemos por LinkedIn <span>↗</span></a><a className="action" href="https://github.com/ANIM-OS" target="_blank" rel="noreferrer">Ver GitHub <span>↗</span></a></div></div></section><footer><span>© 2026 RGS_DEV</span><span>SOFTWARE E IA APLICADA</span><a href="#profile">VOLVER AL INICIO ↑</a></footer>
-    <style>{`.project-list{gap:30px}.project-card{align-content:start}.project-gallery{grid-column:1 / -1;margin:8px 34px 34px;padding-top:24px;border-top:1px solid #202124;background:transparent}.gallery-proof{margin-top:0;padding:0 0 14px;border-block:0}.gallery-grid{align-items:start}.gallery-grid figure{min-width:0;background:#fff;border-color:#2b3038}.gallery-grid img{display:block;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:3840 / 1930;object-fit:contain!important;filter:none!important;opacity:1!important;mix-blend-mode:normal;background:#fff}.gallery-grid figcaption{background:#101112;color:#c2c5cc}.gallery-grid figcaption b{color:#bec2ff}.project-gallery p{color:#9aa2af}@media(max-width:740px){.project-gallery{margin:8px 20px 20px;padding-top:20px}}`}</style>
-    <style>{`.voice-pipeline{display:flex;align-items:center;justify-content:center;gap:8px;min-height:150px}.voice-pipeline>div{min-width:92px;padding:11px;border:1px solid #2b3442;border-radius:4px;background:#151921}.voice-pipeline>i{color:#727cff;font-style:normal}.voice-pipeline small,.voice-metrics{font:8px monospace;letter-spacing:.08em;color:#7e8796}.voice-pipeline strong{display:block;margin:8px 0 4px;color:#e5e2e3;font:500 12px Manrope}.voice-pipeline span{color:#8d96a4;font-size:8px}.voice-pipeline .voice-core{border-color:#625fbd;background:#19172f;box-shadow:0 0 20px rgba(94,107,255,.16)}.voice-loop{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 13px;padding:9px 0;border-block:1px solid #23262d;color:#70798a;font:8px monospace;letter-spacing:.08em}.voice-loop:before{content:'';position:absolute;width:38%;height:1px;background:linear-gradient(90deg,transparent,#727cff,transparent);opacity:.55;animation:voice-loop-flow 2.4s linear infinite}.voice-loop>div{position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding:0 10px;background:#0d1118}.voice-loop b{color:#bec2ff;font-weight:400}.voice-loop small{color:#778394}.loop-arrow{position:relative;z-index:1;color:#737cff;font-size:18px;line-height:1;animation:voice-loop-pulse 1.8s ease-in-out infinite}.loop-arrow--return{animation-delay:.9s}@keyframes voice-loop-flow{to{transform:translateX(28px)}}@keyframes voice-loop-pulse{50%{color:#a5e873;transform:translateY(2px)}}.voice-status{display:flex;flex-wrap:wrap;gap:12px;padding:11px 0;border-block:1px solid #23262d;color:#6f7887;font:8px monospace;letter-spacing:.07em}.voice-status .active-state{color:#ffb689}.voice-status .status-violet{color:#bec2ff}.voice-metrics{display:flex;gap:16px;justify-content:space-between;padding-top:12px}.voice-metrics b{color:#bec2ff;font-weight:400}.assistant-visual{background:#0d1118}.assistant-visual .system-footer{margin-top:12px}@media(max-width:740px){.voice-pipeline{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-height:0;padding:16px 0}.voice-pipeline>i{display:none}.voice-pipeline>div{min-width:0;padding:8px}.voice-pipeline strong{font-size:10px}.voice-loop{gap:7px;margin-bottom:9px;font-size:7px}.voice-loop:before{width:70%}.voice-loop small{font-size:7px}.voice-status{gap:7px;line-height:1.5}.voice-metrics{flex-wrap:wrap;gap:7px;font-size:7px}}`}</style>
-    <style>{`.bge-node{border-color:#3d5d9a;background:#151a2a}.bge-node b{color:#b7cbff}.uml-diagram{padding:12px 0}.uml-row{display:grid;grid-template-columns:94px 1fr 18px 1fr 18px 1fr 18px 1fr;align-items:center;gap:8px}.uml-row>small{color:#7e8796;font:8px monospace;letter-spacing:.08em}.uml-node{min-height:65px;padding:10px;border:1px solid #2b3442;border-radius:4px;background:#151921}.uml-node b{display:block;color:#e5e2e3;font:500 11px Manrope}.uml-node span{display:block;margin-top:7px;color:#8d96a4;font:8px/1.35 monospace}.uml-node.uml-purple{border-color:#514a90;background:#19172f}.uml-node.uml-blue{border-color:#3d5d9a;background:#151a2a}.uml-node.uml-green{border-color:#426b4d;background:#112017}.uml-row>i{color:#737cff;font-style:normal;text-align:center}.uml-divider{display:flex;align-items:center;gap:10px;margin:14px 0 12px;color:#596271;font:8px monospace;text-transform:uppercase;letter-spacing:.1em}.uml-divider:before,.uml-divider:after{content:'';height:1px;flex:1;background:#262c35}.project-gallery p{max-width:100%;margin:14px 0 0;padding:0 0 18px;color:#8b95a3;font:9px/1.55 monospace;letter-spacing:.05em;white-space:normal;overflow-wrap:anywhere}.project-gallery{padding-bottom:1px;overflow:hidden}@media(max-width:740px){.uml-row{grid-template-columns:78px 1fr;gap:7px}.uml-row>i{display:none}.uml-node{min-height:58px}.uml-divider{margin-left:78px}.uml-node b{font-size:10px}.uml-node span{font-size:7px}}`}</style>
-    <style>{`.project-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}.project-card{display:block;min-height:0;overflow:hidden;background:#101112}.project-card summary{display:grid;grid-template-columns:auto 1fr auto auto;align-items:start;gap:12px;min-height:190px;padding:24px;cursor:pointer;list-style:none}.project-card summary::-webkit-details-marker{display:none}.project-card summary h3{margin:18px 0 0;grid-column:1 / -1;font:500 clamp(24px,2.25vw,34px)/1.05 Manrope;letter-spacing:-.06em}.project-card summary .project-status{margin:0;align-self:end}.project-toggle{align-self:start;width:22px;height:22px;border:1px solid #363943;border-radius:50%;color:#bec2ff;text-align:center;font:16px/19px Inter;transition:transform .25s ease,background .25s ease}.project-card[open]{grid-column:1 / -1}.project-card[open] .project-toggle{transform:rotate(45deg);background:#1a1b2a}.project-expanded{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;padding:0 24px 24px;border-top:1px solid #202124}.project-card[open] .project-copy{padding:24px 0 0}.project-card[open] .project-copy p{font-size:13px;line-height:1.7}.project-evidence{display:block;margin-top:18px;font-size:8px;line-height:1.5}.project-roadmap{font-size:9px;line-height:1.5}.project-visual{min-height:245px;margin-top:24px;padding:20px}.project-expanded .project-visual{grid-column:2}.project-expanded .project-gallery{grid-column:1 / -1;width:100%;margin:4px 0 0;padding-top:22px}.gallery-grid{gap:16px}@media(max-width:980px){.project-list{grid-template-columns:1fr}.project-card[open]{grid-column:auto}.project-expanded{grid-template-columns:1fr}.project-expanded .project-visual{grid-column:1}.project-card summary h3{font-size:clamp(27px,4vw,43px)}}@media(max-width:740px){.project-list{gap:24px}.project-card summary{min-height:155px;padding:20px}.project-expanded{display:block;padding:0 20px 20px}.project-card[open] .project-copy{padding-top:20px}.project-visual{min-height:300px;margin-top:20px;padding:14px}.project-expanded .project-visual{margin-top:20px}.project-expanded .project-gallery{margin-top:10px}.gallery-grid{grid-template-columns:1fr}}`}</style>
-    <style>{`.project-list--motion .project-card{border:1px solid #24262d;border-radius:7px;background:linear-gradient(145deg,#121315,#0e0f11);box-shadow:0 18px 45px rgba(0,0,0,.14)}.project-list--motion .project-card.is-open{grid-column:1 / -1}.project-summary{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:start;gap:12px;min-height:190px;padding:24px;border:0;color:inherit;background:transparent;text-align:left;cursor:pointer}.project-summary:focus-visible{outline:2px solid #bec2ff;outline-offset:-3px}.project-summary-title{grid-column:1 / -1;margin:16px 0 0;color:#e5e2e3;font:500 clamp(24px,2.25vw,34px)/1.05 Manrope;letter-spacing:-.06em}.project-summary .project-status{align-self:end;margin:0}.project-summary .project-toggle{justify-self:end}.project-list--motion .project-expanded{position:relative;min-width:0}.project-list--motion .project-expanded .project-visual{min-width:0}.project-list--motion .project-expanded .project-gallery{min-width:0}.project-list--motion .project-gallery img{height:auto}.project-list--motion .project-visual{padding:0;background:transparent!important}.project-list--motion .project-visual .system-visual{border:0;border-radius:0;background:transparent!important;box-shadow:none}.project-list--motion .project-card:not(.is-open) .project-toggle{transition:background .2s ease}.project-list--motion .project-card:not(.is-open):hover .project-toggle{background:#1a1b2a}.work .section-heading{grid-template-columns:minmax(0,7fr) minmax(280px,5fr);gap:32px;margin:64px 0 44px}.work .section-heading h2{max-width:920px;font-size:clamp(32px,4vw,56px);line-height:1.04}.work .section-heading p{max-width:500px;margin:0 0 4px}@media(max-width:980px){.project-list--motion .project-card.is-open{grid-column:auto}.work .section-heading{grid-template-columns:1fr;gap:24px}}@media(max-width:740px){.project-summary{min-height:155px;padding:20px}.project-summary-title{font-size:27px}.project-list--motion .project-expanded{padding:0 20px 20px}.project-list--motion .project-expanded .project-visual{margin-top:20px}.work .section-heading{margin:45px 0 30px;gap:18px}.work .section-heading h2{font-size:clamp(34px,10vw,48px)}}`}</style>
-  </main>;
+  return (
+    <div className="portfolio-page">
+      <a className="skip-link" href="#profile">Saltar al contenido</a>
+      <SiteNavigation />
+      <main>
+        <section className="hero section" id="profile" tabIndex={-1}>
+          <div className="hero-atmosphere" aria-hidden="true" />
+          <div className="hero-kicker"><p>Lima, Perú</p></div>
+          <h1>Roger Ito Gutierrez</h1>
+          <p className="hero-role">Desarrollador de software e IA aplicada</p>
+          <p className="hero-subtitle">Estudio Ingeniería de Tecnologías de la Información y Sistemas en la Universidad ESAN. Desarrollo soluciones de software y agentes de IA con un enfoque de aprendizaje continuo.</p>
+          <div className="hero-actions">
+            <a className="action primary" href="#work">Ver proyectos <span aria-hidden="true">↓</span></a>
+            <a className="action" href={githubUrl} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a className="action" href={linkedinUrl} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+          <HarnessArchitecture />
+        </section>
+
+        <section className="approach section" id="about" tabIndex={-1}>
+          <div className="approach-grid">
+            <div>
+              <h2>Sobre mí</h2>
+              <p>Me interesan la inteligencia artificial aplicada y los sistemas de información. Mi formación combina proyectos personales y universitarios con experiencia empresarial.</p>
+              <blockquote>Me interesa cómo la voz y el lenguaje natural están cambiando la forma de interactuar con el software. Quiero especializarme en construir sistemas que puedan encargarse de tareas concretas con autonomía y pedir confirmación cuando haga falta.</blockquote>
+            </div>
+            <div className="work-method">
+              <h3>Cómo trabajo</h3>
+              <ol>
+                <li>Comprendo el problema y las necesidades de quienes usarán la solución.</li>
+                <li>Identifico los requisitos, el proceso de trabajo y los datos necesarios.</li>
+                <li>Diseño e implemento una solución.</li>
+                <li>Realizo pruebas y valido su funcionamiento.</li>
+                <li>Identifico limitaciones y oportunidades de mejora.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section className="work section" id="work" tabIndex={-1}>
+          <div className="section-heading">
+            <h2>Proyectos destacados</h2>
+          </div>
+          <ProjectExplorer />
+        </section>
+
+        <section className="credentials section" id="experience" tabIndex={-1}>
+          <div className="section-heading"><h2>Trayectoria profesional</h2></div>
+          <article className="career-summary">
+            <p className="entry-date">2025 – Actualidad</p>
+            <h3>AITO SYSTEM S.A.C.</h3>
+            <p><strong>Desarrollador de software y gestión empresarial.</strong> Desarrollo soluciones de software e IA aplicada y participo en actividades de capacitación universitaria. En 2025 la empresa fue proveedora de bienes y servicios tecnológicos para la Universidad Nacional del Altiplano de Puno.</p>
+          </article>
+          <ol className="timeline">
+            {timeline.map(([date, title, description]) => (
+              <li key={title}>
+                <p className="entry-date">{date}</p>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="credentials section" id="recognition" tabIndex={-1}>
+          <div className="section-heading"><h2>Premios y ponencias</h2></div>
+          <div className="credential-grid">
+            <div>
+              <div className="credential-heading"><p>Junio de 2026</p></div>
+              <h3>Primer puesto en EdHack #RetoHigherED</h3>
+              <p>Integré el equipo ganador con Copiloto SINEACE, un prototipo de IA para la acreditación educativa. Participaron Aidea for Education, SINEACE y UTEC. La experiencia impulsó mi aprendizaje posterior en ingeniería de software e IA.</p>
+              <a className="text-link" href="https://es.linkedin.com/posts/aidea-education_prototipos-retohighered-activity-7478245367176691712-NZV5" target="_blank" rel="noreferrer">Ver publicación de Aidea for Education <span aria-hidden="true">↗</span></a>
+            </div>
+            <div>
+              <div className="credential-heading"><p>11 y 12 de diciembre de 2025 · Virtual</p></div>
+              <h3>Inteligencia Artificial Aplicada</h3>
+              <p>Fui ponente junto al Mg. Mark Calderon en una capacitación para la Universidad Nacional del Altiplano de Puno, organizada por AITO SYSTEM S.A.C.</p>
+              <details className="technical-details">
+                <summary>Temario general del evento</summary>
+                <p>Integración de IA en el trabajo universitario, fundamentos de ingeniería en IA, casos reales, revisión bibliográfica, modelos conceptuales, bases de datos y construcción de software.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section className="capabilities section" id="capabilities" tabIndex={-1}>
+          <div className="section-heading"><h2>Conocimientos técnicos</h2></div>
+          <dl className="capability-list">
+            {capabilities.map(([term, description]) => (
+              <div className="capability-row" key={term}><dt>{term}</dt><dd>{description}</dd></div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="credentials section" id="education" tabIndex={-1}>
+          <div className="section-heading"><h2>Formación y certificaciones</h2></div>
+          <div className="credential-grid">
+            <div>
+              <div className="credential-heading">
+                <div className="credential-marks"><Image src={assetPath('/credentials/esan-university.png')} alt="" width={447} height={447} /></div>
+                <p>Universidad ESAN</p>
+              </div>
+              <h3>Ingeniería de Tecnologías de la Información y Sistemas</h3>
+              <p>En curso. 7.º ciclo cursado en diciembre de 2026.</p>
+              <details className="technical-details">
+                <summary>Formación reciente</summary>
+                <p><strong>Web</strong> · .NET Core, REST APIs, JWT, scaffolding, gestión de secretos, Vue.js y Quasar.</p>
+                <p><strong>Móvil</strong> · Android Studio, Kotlin, Jetpack Compose, Room, SQLite, Firebase y Supabase.</p>
+              </details>
+            </div>
+            <div>
+              <div className="credential-heading">
+                <div className="credential-marks">
+                  <Image src={assetPath('/credentials/fortinet-certified-associate-transparent.png')} alt="" width={590} height={591} />
+                  <Image src={assetPath('/credentials/red-hat-linux-fundamentals.png')} alt="" width={482} height={485} />
+                  <Image src={assetPath('/credentials/red-hat-podman-course.png')} alt="" width={482} height={485} />
+                </div>
+                <p>Formación complementaria</p>
+              </div>
+              <h3>Certificación y cursos</h3>
+              <p><strong>Certificación Fortinet</strong> · Fortinet Certified Associate in Cybersecurity.</p>
+              <p><strong>Cursos de Red Hat Academy</strong> · Linux Fundamentals e Introduction to Containers with Podman.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="contact section" id="contact" tabIndex={-1}>
+          <div className="contact-orb" aria-hidden="true" />
+          <div className="contact-inner">
+            <h2>Contacto</h2>
+            <p>Me interesa colaborar en proyectos de software e IA aplicada y seguir aprendiendo en equipo.</p>
+            <div className="hero-actions">
+              <a className="action primary" href={linkedinUrl} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+              <a className="action" href={githubUrl} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer><span>© 2026 RGS_DEV</span><span>Software e IA aplicada</span><a href="#profile">Volver al inicio ↑</a></footer>
+    </div>
+  );
 }

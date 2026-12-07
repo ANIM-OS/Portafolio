@@ -1,16 +1,22 @@
 import type { Metadata } from 'next';
 import './globals.css';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const title = 'Roger Ito Gutierrez — Software e IA aplicada';
+const description = 'Desarrollador de software e IA aplicada y estudiante de ingeniería en la Universidad ESAN. Proyectos, experiencia y formación en Lima, Perú.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: 'Roger Ito — Software e IA aplicada',
-  description: 'Roger Ito, emprendedor y estudiante de ingeniería en la Universidad ESAN. Proyectos de software e IA aplicada para empresas y educación.',
+  metadataBase: new URL(siteUrl ?? 'http://localhost:3000'),
+  title,
+  description,
+  alternates: siteUrl ? { canonical: siteUrl } : undefined,
   openGraph: {
-    title: 'Roger Ito — Software e IA aplicada',
-    description: 'Proyectos de Roger Ito: software e IA aplicada para gestión empresarial, educación e interacción conversacional.',
-    images: [{ url: 'og.png', width: 1672, height: 940, alt: 'Roger Ito — Software e IA aplicada' }],
+    title,
+    description,
+    type: 'website',
+    locale: 'es_PE',
+    url: siteUrl,
+    images: [{ url: 'og.png', width: 1672, height: 940, alt: 'Logotipo de RGS_DEV' }],
   },
 };
 

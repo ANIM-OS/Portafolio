@@ -1,21 +1,7 @@
-# Security Policy
+# Seguridad del portafolio
 
-## Supported Versions
+Este repositorio contiene un sitio estático. Las correcciones de seguridad se aplican a la rama principal.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+## Reportar una vulnerabilidad
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
-
-## Reporting a Vulnerability
-
-Use this section to tell people how to report a vulnerability.
-
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Usa la opción de reporte privado en la pestaña **Security** de GitHub si está disponible. Si no está habilitada, pide un canal privado en un issue y reserva los detalles técnicos o datos sensibles para ese canal.
